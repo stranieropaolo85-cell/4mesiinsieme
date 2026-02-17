@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Per i nostri 4 mesi ❤️</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    font-family:'Georgia', serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+}
+
+/* CUORI SFONDO */
+.heart{
+    position:fixed;
+    top:-10px;
+    color:white;
+    animation:fall linear infinite;
+    opacity:0.8;
+}
+@keyframes fall{
+    to{ transform:translateY(110vh); }
+}
+
+/* BUSTA */
+.envelope{
+    position:relative;
+    width:90%;
+    max-width:380px;
+    height:230px;
+    background:#fff;
+    border-radius:12px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.3);
+    cursor:pointer;
+    transition:0.8s;
+    z-index:10;
+}
+
+.flap{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#ff4d6d;
+    clip-path: polygon(0 0, 100% 0, 50% 60%);
+    transform-origin: top;
+    transition:0.8s;
+    border-radius:12px;
+}
+
+.open .flap{
+    transform:rotateX(180deg);
+}
+
+/* PERGAMENA */
+.scroll{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100vh;
+    background:#fff8dc;
+    padding:25px;
+    box-sizing:border-box;
+    overflow-y:auto;
+    transform:scaleY(0);
+    transform-origin:top;
+    transition:1.2s ease;
+    border-top:20px solid #e6c79c;
+    border-bottom:20px solid #e6c79c;
+}
+
+.open .scroll{
+    transform:scaleY(1);
+}
+
+h1{
+    text-align:center;
+    color:#b22222;
+}
+
+p{
+    font-size:18px;
+    line-height:1.7;
+    color:#4b3832;
+}
+
+.gallery{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+    margin:20px 0;
+    opacity:0;
+    transition:1s;
+}
+
+.gallery.show{
+    opacity:1;
+}
+
+.gallery img{
+    width:100%;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+.firma{
+    margin-top:30px;
+    text-align:right;
+    font-style:italic;
+    font-size:20px;
+    color:#8b0000;
+}
+
+.cuore{
+    text-align:center;
+    font-size:35px;
+    animation:battito 1.2s infinite;
+}
+
+@keyframes battito{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.2);}
+    100%{transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="envelope" onclick="apriLettera()">
+    <div class="flap"></div>
+
+    <div class="scroll">
+        <h1>Per i nostri 4 mesi ❤️</h1>
+
+        <p id="testo"></p>
+
+        <div class="gallery" id="gallery">
+            <img src="foto1.jpeg" alt="Noi 1">
+            <img src="foto2.jpeg" alt="Noi 2">
+        </div>
+
+        <div class="cuore">❤️</div>
+
+        <div class="firma">
+            Per sempre tuo,<br>
+            Il tuo polpettino
+        </div>
+    </div>
+</div>
+
+<script>
+const testoCompleto = `
+Amore mio,
+
+Oggi sono quattro, quattro mesi che ci stiamo innamorando sempre di più,
+che il nostro sentimento non rallenta ma aumenta sempre di più.
+Non smetteeò mai di dirti che ho vinto nella mia vita perché ho te al mio fianco ogni giorno,
+ho vinto perché non smetterò mai di amare la persona che mi ha fatto capire che anch'io posso amare 
+e posso essere amato.
+Non chiedo più niet'altro che vivere il resto della mia vita con te.
+Ti amo.
+
+L'inizio senza una fine di noi.
+`;
+
+let i = 0;
+function scriviTesto(){
+    if(i < testoCompleto.length){
+        document.getElementById("testo").innerHTML += testoCompleto.charAt(i);
+        i++;
+        setTimeout(scriviTesto, 35);
+    } else {
+        document.getElementById("gallery").classList.add("show");
+    }
+}
+
+function apriLettera(){
+    document.querySelector('.envelope').classList.toggle('open');
+    setTimeout(scriviTesto, 1200);
+}
+
+/* CUORI */
+function creaCuore(){
+    const cuore = document.createElement("div");
+    cuore.classList.add("heart");
+    cuore.innerHTML = "❤️";
+    cuore.style.left = Math.random()*100 + "vw";
+    cuore.style.animationDuration = (Math.random()*3+3) + "s";
+    cuore.style.fontSize = (Math.random()*20+15) + "px";
+    document.body.appendChild(cuore);
+    setTimeout(()=>{cuore.remove();},6000);
+}
+setInterval(creaCuore,300);
+</script>
+
+</body>
+</html>
